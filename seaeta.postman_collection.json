@@ -1,0 +1,1787 @@
+{
+  "item": [
+    {
+      "id": "3c615297-3779-496a-9de8-42a539fa60af",
+      "name": "Distance",
+      "description": {
+        "content": "Sea distance, route and ETA between two ports or positions.",
+        "type": "text/plain"
+      },
+      "item": [
+        {
+          "id": "7f760dc2-f8db-4c25-991c-1cb38e378f2d",
+          "name": "Sea distance and ETA (query parameters)",
+          "request": {
+            "name": "Sea distance and ETA (query parameters)",
+            "description": {
+              "content": "Calculates one leg from `origin` to `destination` and counts as one call against the\nmonthly quota. Unknown query parameters are rejected with `400 invalid_parameter`.\n",
+              "type": "text/plain"
+            },
+            "url": {
+              "path": [
+                "v1",
+                "distance"
+              ],
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "query": [
+                {
+                  "disabled": false,
+                  "key": "origin",
+                  "value": "NLRTM",
+                  "description": {
+                    "content": "(Required) Where the leg starts. A five-character UN/LOCODE such as `NLRTM` (optional space after the\ncountry code, any case), or a position as `latitude,longitude` in decimal degrees, e.g.\n`51.95,4.14`. Ports are looked up by LOCODE only; there is no search by port name.\n",
+                    "type": "text/plain"
+                  }
+                },
+                {
+                  "disabled": false,
+                  "key": "destination",
+                  "value": "SGSIN",
+                  "description": {
+                    "content": "(Required) Where the leg ends. Same formats as `origin`.",
+                    "type": "text/plain"
+                  }
+                },
+                {
+                  "disabled": false,
+                  "key": "speed_knots",
+                  "value": "14",
+                  "description": {
+                    "content": "Average speed in knots, above 0 and at most 80. Needed for `duration_hours` and `eta`.",
+                    "type": "text/plain"
+                  }
+                },
+                {
+                  "disabled": false,
+                  "key": "departure_time",
+                  "value": "2027-01-15T08:00:00Z",
+                  "description": {
+                    "content": "Departure as an ISO 8601 date-time with an offset, such as `2027-01-15T08:00:00Z`, or a date,\nwhich means 00:00 UTC. Requires `speed_knots`.\n",
+                    "type": "text/plain"
+                  }
+                },
+                {
+                  "disabled": true,
+                  "key": "avoid",
+                  "value": "suez",
+                  "description": {
+                    "content": "Passages the route must not use: `suez`, `panama`, or both, comma-separated.",
+                    "type": "text/plain"
+                  }
+                }
+              ],
+              "variable": [],
+              "raw": "{{baseUrl}}/v1/distance?origin=NLRTM&destination=SGSIN&speed_knots=14&departure_time=2027-01-15T08:00:00Z"
+            },
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json"
+              }
+            ],
+            "method": "GET",
+            "auth": null
+          },
+          "response": [
+            {
+              "id": "7c486a9b-a701-4c5a-8154-3e4218718855",
+              "name": "The sea distance, route and (when speed and departure were sent) ETA.",
+              "originalRequest": {
+                "url": {
+                  "path": [
+                    "v1",
+                    "distance"
+                  ],
+                  "host": [
+                    "{{baseUrl}}"
+                  ],
+                  "query": [
+                    {
+                      "key": "origin",
+                      "value": "NLRTM"
+                    },
+                    {
+                      "key": "destination",
+                      "value": "SGSIN"
+                    },
+                    {
+                      "key": "speed_knots",
+                      "value": "14"
+                    },
+                    {
+                      "key": "departure_time",
+                      "value": "2027-01-15T08:00:00Z"
+                    },
+                    {
+                      "key": "avoid",
+                      "value": "suez"
+                    }
+                  ],
+                  "variable": [],
+                  "raw": "{{baseUrl}}/v1/distance?origin=NLRTM&destination=SGSIN&speed_knots=14&departure_time=2027-01-15T08:00:00Z&avoid=suez"
+                },
+                "header": [
+                  {
+                    "description": {
+                      "content": "Added as a part of security scheme: bearer",
+                      "type": "text/plain"
+                    },
+                    "key": "Authorization",
+                    "value": "Bearer {{seaeta_api_key}}"
+                  },
+                  {
+                    "key": "Accept",
+                    "value": "application/json"
+                  }
+                ],
+                "method": "GET",
+                "body": {}
+              },
+              "status": "OK",
+              "code": 200,
+              "header": [
+                {
+                  "disabled": false,
+                  "description": {
+                    "content": "Identifies the request; same value as `request_id` in the body.",
+                    "type": "text/plain"
+                  },
+                  "key": "X-Request-Id",
+                  "value": "req_6f1c0d6e3b7a4c2f9a51d0e8b7c6a543"
+                },
+                {
+                  "disabled": false,
+                  "description": {
+                    "content": "Requests the plan allows per minute (all keys of the account together).",
+                    "type": "text/plain"
+                  },
+                  "key": "X-RateLimit-Limit",
+                  "value": "60"
+                },
+                {
+                  "disabled": false,
+                  "description": {
+                    "content": "Requests left in the current minute.",
+                    "type": "text/plain"
+                  },
+                  "key": "X-RateLimit-Remaining",
+                  "value": "59"
+                },
+                {
+                  "disabled": false,
+                  "description": {
+                    "content": "When the current minute ends, in Unix time (seconds).",
+                    "type": "text/plain"
+                  },
+                  "key": "X-RateLimit-Reset",
+                  "value": "1800000060"
+                },
+                {
+                  "disabled": false,
+                  "description": {
+                    "content": "Calls the plan includes per month.",
+                    "type": "text/plain"
+                  },
+                  "key": "X-Quota-Limit",
+                  "value": "2000"
+                },
+                {
+                  "disabled": false,
+                  "description": {
+                    "content": "Calls left this month, counting this request. 0 once the quota is used.",
+                    "type": "text/plain"
+                  },
+                  "key": "X-Quota-Remaining",
+                  "value": "1863"
+                },
+                {
+                  "disabled": false,
+                  "description": {
+                    "content": "When the monthly count starts again, in Unix time (seconds).",
+                    "type": "text/plain"
+                  },
+                  "key": "X-Quota-Reset",
+                  "value": "1801440000"
+                },
+                {
+                  "disabled": false,
+                  "description": {
+                    "content": "Calls beyond the quota so far this month (only on plans that continue past the quota).",
+                    "type": "text/plain"
+                  },
+                  "key": "X-Quota-Overage",
+                  "value": "0"
+                },
+                {
+                  "key": "Content-Type",
+                  "value": "application/json"
+                }
+              ],
+              "body": "{\n  \"object\": \"distance\",\n  \"request_id\": \"req_6f1c0d6e3b7a4c2f9a51d0e8b7c6a543\",\n  \"livemode\": true,\n  \"origin\": {\n    \"locode\": \"NLRTM\",\n    \"name\": \"Rotterdam\",\n    \"country\": \"NL\",\n    \"lat\": 51.885,\n    \"lon\": 4.2867,\n    \"sea_access_nm\": null\n  },\n  \"destination\": {\n    \"locode\": \"SGSIN\",\n    \"name\": \"Singapore\",\n    \"country\": \"SG\",\n    \"lat\": 1.2656,\n    \"lon\": 103.835,\n    \"sea_access_nm\": null\n  },\n  \"distance_nm\": 8356,\n  \"speed_knots\": 14,\n  \"duration_hours\": 596.86,\n  \"departure_time\": \"2027-01-15T08:00:00.000Z\",\n  \"eta\": \"2027-02-09T04:51:25.714Z\",\n  \"avoid\": [],\n  \"passages\": [\n    \"dover\",\n    \"gibraltar\",\n    \"suez\",\n    \"babelmandeb\",\n    \"malacca\"\n  ],\n  \"route\": {\n    \"type\": \"Feature\",\n    \"properties\": {},\n    \"geometry\": {\n      \"type\": \"LineString\",\n      \"coordinates\": [\n        [\n          4.2867,\n          51.885\n        ],\n        [\n          4.1676,\n          51.7959\n        ],\n        [\n          4.1144,\n          51.8118\n        ]\n      ]\n    }\n  },\n  \"attribution\": \"Sea lanes: Eurostat SeaRoute MARNET. Coastline: © OpenStreetMap contributors, Natural Earth. Port positions: UN/LOCODE (UNECE), Wikidata.\",\n  \"disclaimer\": \"Approximate sea route for estimation and planning only. Not for navigation.\"\n}",
+              "cookie": [],
+              "_postman_previewlanguage": "json"
+            },
+            {
+              "id": "61b5ffdb-7a39-4493-9abf-3f8931971633",
+              "name": "Invalid request. Codes: `missing_parameter`, `invalid_parameter` (wrong value/format, unknown\nparameter, same origin and destination), `unknown_locode`, `invalid_json` (POST).\n",
+              "originalRequest": {
+                "url": {
+                  "path": [
+                    "v1",
+                    "distance"
+                  ],
+                  "host": [
+                    "{{baseUrl}}"
+                  ],
+                  "query": [
+                    {
+                      "key": "origin",
+                      "value": "NLRTM"
+                    },
+                    {
+                      "key": "destination",
+                      "value": "SGSIN"
+                    },
+                    {
+                      "key": "speed_knots",
+                      "value": "14"
+                    },
+                    {
+                      "key": "departure_time",
+                      "value": "2027-01-15T08:00:00Z"
+                    },
+                    {
+                      "key": "avoid",
+                      "value": "suez"
+                    }
+                  ],
+                  "variable": [],
+                  "raw": "{{baseUrl}}/v1/distance?origin=NLRTM&destination=SGSIN&speed_knots=14&departure_time=2027-01-15T08:00:00Z&avoid=suez"
+                },
+                "header": [
+                  {
+                    "description": {
+                      "content": "Added as a part of security scheme: bearer",
+                      "type": "text/plain"
+                    },
+                    "key": "Authorization",
+                    "value": "Bearer {{seaeta_api_key}}"
+                  },
+                  {
+                    "key": "Accept",
+                    "value": "application/json"
+                  }
+                ],
+                "method": "GET",
+                "body": {}
+              },
+              "status": "Bad Request",
+              "code": 400,
+              "header": [
+                {
+                  "key": "Content-Type",
+                  "value": "application/json"
+                }
+              ],
+              "body": "{\n  \"error\": {\n    \"code\": \"unknown_locode\",\n    \"message\": \"origin: NLXXX is not a seaport UN/LOCODE known to SeaETA. Send the port's latitude and longitude instead.\",\n    \"param\": \"origin\",\n    \"request_id\": \"req_6f1c0d6e3b7a4c2f9a51d0e8b7c6a543\"\n  }\n}",
+              "cookie": [],
+              "_postman_previewlanguage": "json"
+            },
+            {
+              "id": "5120723c-c0f0-49bd-aadc-09b992b3599f",
+              "name": "Missing, invalid or revoked API key. Codes: `missing_api_key`, `invalid_api_key`, `revoked_api_key`.",
+              "originalRequest": {
+                "url": {
+                  "path": [
+                    "v1",
+                    "distance"
+                  ],
+                  "host": [
+                    "{{baseUrl}}"
+                  ],
+                  "query": [
+                    {
+                      "key": "origin",
+                      "value": "NLRTM"
+                    },
+                    {
+                      "key": "destination",
+                      "value": "SGSIN"
+                    },
+                    {
+                      "key": "speed_knots",
+                      "value": "14"
+                    },
+                    {
+                      "key": "departure_time",
+                      "value": "2027-01-15T08:00:00Z"
+                    },
+                    {
+                      "key": "avoid",
+                      "value": "suez"
+                    }
+                  ],
+                  "variable": [],
+                  "raw": "{{baseUrl}}/v1/distance?origin=NLRTM&destination=SGSIN&speed_knots=14&departure_time=2027-01-15T08:00:00Z&avoid=suez"
+                },
+                "header": [
+                  {
+                    "description": {
+                      "content": "Added as a part of security scheme: bearer",
+                      "type": "text/plain"
+                    },
+                    "key": "Authorization",
+                    "value": "Bearer {{seaeta_api_key}}"
+                  },
+                  {
+                    "key": "Accept",
+                    "value": "application/json"
+                  }
+                ],
+                "method": "GET",
+                "body": {}
+              },
+              "status": "Unauthorized",
+              "code": 401,
+              "header": [
+                {
+                  "disabled": false,
+                  "description": {
+                    "content": "Bearer realm=\"SeaETA API\"",
+                    "type": "text/plain"
+                  },
+                  "key": "WWW-Authenticate",
+                  "value": "Bearer realm=\"SeaETA API\""
+                },
+                {
+                  "key": "Content-Type",
+                  "value": "application/json"
+                }
+              ],
+              "body": "{\n  \"error\": {\n    \"code\": \"missing_api_key\",\n    \"message\": \"No API key provided. Send your secret key as 'Authorization: Bearer seaeta_live_...'. Keys are created at https://www.seaeta.com/developers.\",\n    \"request_id\": \"req_07d9f1483091454abe541d82d0a3b07d\"\n  }\n}",
+              "cookie": [],
+              "_postman_previewlanguage": "json"
+            },
+            {
+              "id": "5e1ccbf8-942d-4b95-ab67-bf3561a148a7",
+              "name": "No active API subscription (`subscription_required`), or monthly quota used on a plan that stops at the quota (`quota_exceeded`). Retrying does not help.",
+              "originalRequest": {
+                "url": {
+                  "path": [
+                    "v1",
+                    "distance"
+                  ],
+                  "host": [
+                    "{{baseUrl}}"
+                  ],
+                  "query": [
+                    {
+                      "key": "origin",
+                      "value": "NLRTM"
+                    },
+                    {
+                      "key": "destination",
+                      "value": "SGSIN"
+                    },
+                    {
+                      "key": "speed_knots",
+                      "value": "14"
+                    },
+                    {
+                      "key": "departure_time",
+                      "value": "2027-01-15T08:00:00Z"
+                    },
+                    {
+                      "key": "avoid",
+                      "value": "suez"
+                    }
+                  ],
+                  "variable": [],
+                  "raw": "{{baseUrl}}/v1/distance?origin=NLRTM&destination=SGSIN&speed_knots=14&departure_time=2027-01-15T08:00:00Z&avoid=suez"
+                },
+                "header": [
+                  {
+                    "description": {
+                      "content": "Added as a part of security scheme: bearer",
+                      "type": "text/plain"
+                    },
+                    "key": "Authorization",
+                    "value": "Bearer {{seaeta_api_key}}"
+                  },
+                  {
+                    "key": "Accept",
+                    "value": "application/json"
+                  }
+                ],
+                "method": "GET",
+                "body": {}
+              },
+              "status": "Payment Required",
+              "code": 402,
+              "header": [
+                {
+                  "key": "Content-Type",
+                  "value": "application/json"
+                }
+              ],
+              "body": "{\n  \"error\": {\n    \"code\": \"subscription_required\",\n    \"message\": \"An active API subscription is required. Choose Starter or Business at https://www.seaeta.com/developers.\",\n    \"request_id\": \"req_6f1c0d6e3b7a4c2f9a51d0e8b7c6a543\"\n  }\n}",
+              "cookie": [],
+              "_postman_previewlanguage": "json"
+            },
+            {
+              "id": "615dee44-09a2-4408-9156-bfd7774022e6",
+              "name": "Request over HTTP (`https_required`) or a browser CORS preflight (`cors_not_supported`).",
+              "originalRequest": {
+                "url": {
+                  "path": [
+                    "v1",
+                    "distance"
+                  ],
+                  "host": [
+                    "{{baseUrl}}"
+                  ],
+                  "query": [
+                    {
+                      "key": "origin",
+                      "value": "NLRTM"
+                    },
+                    {
+                      "key": "destination",
+                      "value": "SGSIN"
+                    },
+                    {
+                      "key": "speed_knots",
+                      "value": "14"
+                    },
+                    {
+                      "key": "departure_time",
+                      "value": "2027-01-15T08:00:00Z"
+                    },
+                    {
+                      "key": "avoid",
+                      "value": "suez"
+                    }
+                  ],
+                  "variable": [],
+                  "raw": "{{baseUrl}}/v1/distance?origin=NLRTM&destination=SGSIN&speed_knots=14&departure_time=2027-01-15T08:00:00Z&avoid=suez"
+                },
+                "header": [
+                  {
+                    "description": {
+                      "content": "Added as a part of security scheme: bearer",
+                      "type": "text/plain"
+                    },
+                    "key": "Authorization",
+                    "value": "Bearer {{seaeta_api_key}}"
+                  },
+                  {
+                    "key": "Accept",
+                    "value": "application/json"
+                  }
+                ],
+                "method": "GET",
+                "body": {}
+              },
+              "status": "Forbidden",
+              "code": 403,
+              "header": [
+                {
+                  "key": "Content-Type",
+                  "value": "application/json"
+                }
+              ],
+              "body": "{\n  \"error\": {\n    \"code\": \"https_required\",\n    \"message\": \"The SeaETA API is served over HTTPS only. If this request carried a key, revoke it and create a new one.\",\n    \"request_id\": \"req_6f1c0d6e3b7a4c2f9a51d0e8b7c6a543\"\n  }\n}",
+              "cookie": [],
+              "_postman_previewlanguage": "json"
+            },
+            {
+              "id": "6036eaf0-c23b-4959-ab9d-c74b8d5e0af2",
+              "name": "POST body over 10 kB (`payload_too_large`).",
+              "originalRequest": {
+                "url": {
+                  "path": [
+                    "v1",
+                    "distance"
+                  ],
+                  "host": [
+                    "{{baseUrl}}"
+                  ],
+                  "query": [
+                    {
+                      "key": "origin",
+                      "value": "NLRTM"
+                    },
+                    {
+                      "key": "destination",
+                      "value": "SGSIN"
+                    },
+                    {
+                      "key": "speed_knots",
+                      "value": "14"
+                    },
+                    {
+                      "key": "departure_time",
+                      "value": "2027-01-15T08:00:00Z"
+                    },
+                    {
+                      "key": "avoid",
+                      "value": "suez"
+                    }
+                  ],
+                  "variable": [],
+                  "raw": "{{baseUrl}}/v1/distance?origin=NLRTM&destination=SGSIN&speed_knots=14&departure_time=2027-01-15T08:00:00Z&avoid=suez"
+                },
+                "header": [
+                  {
+                    "description": {
+                      "content": "Added as a part of security scheme: bearer",
+                      "type": "text/plain"
+                    },
+                    "key": "Authorization",
+                    "value": "Bearer {{seaeta_api_key}}"
+                  },
+                  {
+                    "key": "Accept",
+                    "value": "application/json"
+                  }
+                ],
+                "method": "GET",
+                "body": {}
+              },
+              "status": "Request Entity Too Large",
+              "code": 413,
+              "header": [
+                {
+                  "key": "Content-Type",
+                  "value": "application/json"
+                }
+              ],
+              "body": "{\n  \"error\": {\n    \"code\": \"payload_too_large\",\n    \"message\": \"The request body must be at most 10000 bytes.\",\n    \"request_id\": \"req_6f1c0d6e3b7a4c2f9a51d0e8b7c6a543\"\n  }\n}",
+              "cookie": [],
+              "_postman_previewlanguage": "json"
+            },
+            {
+              "id": "6a85b11a-ff45-4127-b0f0-3070c3a023c2",
+              "name": "No sea route connects the two places, e.g. one is far inland or an avoided canal is the only way (`route_not_found`).",
+              "originalRequest": {
+                "url": {
+                  "path": [
+                    "v1",
+                    "distance"
+                  ],
+                  "host": [
+                    "{{baseUrl}}"
+                  ],
+                  "query": [
+                    {
+                      "key": "origin",
+                      "value": "NLRTM"
+                    },
+                    {
+                      "key": "destination",
+                      "value": "SGSIN"
+                    },
+                    {
+                      "key": "speed_knots",
+                      "value": "14"
+                    },
+                    {
+                      "key": "departure_time",
+                      "value": "2027-01-15T08:00:00Z"
+                    },
+                    {
+                      "key": "avoid",
+                      "value": "suez"
+                    }
+                  ],
+                  "variable": [],
+                  "raw": "{{baseUrl}}/v1/distance?origin=NLRTM&destination=SGSIN&speed_knots=14&departure_time=2027-01-15T08:00:00Z&avoid=suez"
+                },
+                "header": [
+                  {
+                    "description": {
+                      "content": "Added as a part of security scheme: bearer",
+                      "type": "text/plain"
+                    },
+                    "key": "Authorization",
+                    "value": "Bearer {{seaeta_api_key}}"
+                  },
+                  {
+                    "key": "Accept",
+                    "value": "application/json"
+                  }
+                ],
+                "method": "GET",
+                "body": {}
+              },
+              "status": "Unprocessable Entity (WebDAV) (RFC 4918)",
+              "code": 422,
+              "header": [
+                {
+                  "key": "Content-Type",
+                  "value": "application/json"
+                }
+              ],
+              "body": "{\n  \"error\": {\n    \"code\": \"route_not_found\",\n    \"message\": \"No sea route between these places avoids the Suez Canal.\",\n    \"param\": \"avoid\",\n    \"request_id\": \"req_6f1c0d6e3b7a4c2f9a51d0e8b7c6a543\"\n  }\n}",
+              "cookie": [],
+              "_postman_previewlanguage": "json"
+            },
+            {
+              "id": "62cffba0-02ba-4150-a889-3cc4d303256b",
+              "name": "Too many requests in a minute (`rate_limited`). Wait `Retry-After` seconds. Not counted as a call.",
+              "originalRequest": {
+                "url": {
+                  "path": [
+                    "v1",
+                    "distance"
+                  ],
+                  "host": [
+                    "{{baseUrl}}"
+                  ],
+                  "query": [
+                    {
+                      "key": "origin",
+                      "value": "NLRTM"
+                    },
+                    {
+                      "key": "destination",
+                      "value": "SGSIN"
+                    },
+                    {
+                      "key": "speed_knots",
+                      "value": "14"
+                    },
+                    {
+                      "key": "departure_time",
+                      "value": "2027-01-15T08:00:00Z"
+                    },
+                    {
+                      "key": "avoid",
+                      "value": "suez"
+                    }
+                  ],
+                  "variable": [],
+                  "raw": "{{baseUrl}}/v1/distance?origin=NLRTM&destination=SGSIN&speed_knots=14&departure_time=2027-01-15T08:00:00Z&avoid=suez"
+                },
+                "header": [
+                  {
+                    "description": {
+                      "content": "Added as a part of security scheme: bearer",
+                      "type": "text/plain"
+                    },
+                    "key": "Authorization",
+                    "value": "Bearer {{seaeta_api_key}}"
+                  },
+                  {
+                    "key": "Accept",
+                    "value": "application/json"
+                  }
+                ],
+                "method": "GET",
+                "body": {}
+              },
+              "status": "Too Many Requests",
+              "code": 429,
+              "header": [
+                {
+                  "disabled": false,
+                  "description": {
+                    "content": "Seconds to wait before trying again.",
+                    "type": "text/plain"
+                  },
+                  "key": "Retry-After",
+                  "value": "23"
+                },
+                {
+                  "disabled": false,
+                  "description": {
+                    "content": "Requests the plan allows per minute (all keys of the account together).",
+                    "type": "text/plain"
+                  },
+                  "key": "X-RateLimit-Limit",
+                  "value": "60"
+                },
+                {
+                  "disabled": false,
+                  "description": {
+                    "content": "Requests left in the current minute.",
+                    "type": "text/plain"
+                  },
+                  "key": "X-RateLimit-Remaining",
+                  "value": "59"
+                },
+                {
+                  "disabled": false,
+                  "description": {
+                    "content": "When the current minute ends, in Unix time (seconds).",
+                    "type": "text/plain"
+                  },
+                  "key": "X-RateLimit-Reset",
+                  "value": "1800000060"
+                },
+                {
+                  "key": "Content-Type",
+                  "value": "application/json"
+                }
+              ],
+              "body": "{\n  \"error\": {\n    \"code\": \"rate_limited\",\n    \"message\": \"Too many requests. Try again later.\",\n    \"request_id\": \"req_6f1c0d6e3b7a4c2f9a51d0e8b7c6a543\"\n  }\n}",
+              "cookie": [],
+              "_postman_previewlanguage": "json"
+            },
+            {
+              "id": "3fdd5ef9-7c24-4759-a2c9-94e29a6c06da",
+              "name": "Something failed on SeaETA's side (`internal_error`). Not counted; retry once after a short delay.",
+              "originalRequest": {
+                "url": {
+                  "path": [
+                    "v1",
+                    "distance"
+                  ],
+                  "host": [
+                    "{{baseUrl}}"
+                  ],
+                  "query": [
+                    {
+                      "key": "origin",
+                      "value": "NLRTM"
+                    },
+                    {
+                      "key": "destination",
+                      "value": "SGSIN"
+                    },
+                    {
+                      "key": "speed_knots",
+                      "value": "14"
+                    },
+                    {
+                      "key": "departure_time",
+                      "value": "2027-01-15T08:00:00Z"
+                    },
+                    {
+                      "key": "avoid",
+                      "value": "suez"
+                    }
+                  ],
+                  "variable": [],
+                  "raw": "{{baseUrl}}/v1/distance?origin=NLRTM&destination=SGSIN&speed_knots=14&departure_time=2027-01-15T08:00:00Z&avoid=suez"
+                },
+                "header": [
+                  {
+                    "description": {
+                      "content": "Added as a part of security scheme: bearer",
+                      "type": "text/plain"
+                    },
+                    "key": "Authorization",
+                    "value": "Bearer {{seaeta_api_key}}"
+                  },
+                  {
+                    "key": "Accept",
+                    "value": "application/json"
+                  }
+                ],
+                "method": "GET",
+                "body": {}
+              },
+              "status": "Internal Server Error",
+              "code": 500,
+              "header": [
+                {
+                  "key": "Content-Type",
+                  "value": "application/json"
+                }
+              ],
+              "body": "{\n  \"error\": {\n    \"code\": \"internal_error\",\n    \"message\": \"Something went wrong on our side. Quote the request_id if you contact support.\",\n    \"request_id\": \"req_6f1c0d6e3b7a4c2f9a51d0e8b7c6a543\"\n  }\n}",
+              "cookie": [],
+              "_postman_previewlanguage": "json"
+            },
+            {
+              "id": "7dd9df16-3bd5-4eca-81e6-16c64559c18f",
+              "name": "Temporarily unavailable (`service_unavailable`). Not counted. Wait `Retry-After` and retry.",
+              "originalRequest": {
+                "url": {
+                  "path": [
+                    "v1",
+                    "distance"
+                  ],
+                  "host": [
+                    "{{baseUrl}}"
+                  ],
+                  "query": [
+                    {
+                      "key": "origin",
+                      "value": "NLRTM"
+                    },
+                    {
+                      "key": "destination",
+                      "value": "SGSIN"
+                    },
+                    {
+                      "key": "speed_knots",
+                      "value": "14"
+                    },
+                    {
+                      "key": "departure_time",
+                      "value": "2027-01-15T08:00:00Z"
+                    },
+                    {
+                      "key": "avoid",
+                      "value": "suez"
+                    }
+                  ],
+                  "variable": [],
+                  "raw": "{{baseUrl}}/v1/distance?origin=NLRTM&destination=SGSIN&speed_knots=14&departure_time=2027-01-15T08:00:00Z&avoid=suez"
+                },
+                "header": [
+                  {
+                    "description": {
+                      "content": "Added as a part of security scheme: bearer",
+                      "type": "text/plain"
+                    },
+                    "key": "Authorization",
+                    "value": "Bearer {{seaeta_api_key}}"
+                  },
+                  {
+                    "key": "Accept",
+                    "value": "application/json"
+                  }
+                ],
+                "method": "GET",
+                "body": {}
+              },
+              "status": "Service Unavailable",
+              "code": 503,
+              "header": [
+                {
+                  "disabled": false,
+                  "description": {
+                    "content": "Seconds to wait before trying again.",
+                    "type": "text/plain"
+                  },
+                  "key": "Retry-After",
+                  "value": "23"
+                },
+                {
+                  "key": "Content-Type",
+                  "value": "application/json"
+                }
+              ],
+              "body": "{\n  \"error\": {\n    \"code\": \"service_unavailable\",\n    \"message\": \"The API is temporarily unavailable. Try again later.\",\n    \"request_id\": \"req_6f1c0d6e3b7a4c2f9a51d0e8b7c6a543\"\n  }\n}",
+              "cookie": [],
+              "_postman_previewlanguage": "json"
+            }
+          ],
+          "event": [],
+          "protocolProfileBehavior": {
+            "disableBodyPruning": true
+          }
+        },
+        {
+          "id": "29922562-fdb5-41d2-bfcf-ba6ed51420b9",
+          "name": "Sea distance and ETA (JSON body)",
+          "request": {
+            "name": "Sea distance and ETA (JSON body)",
+            "description": {
+              "content": "Same calculation as `GET /v1/distance`, with the parameters in a JSON body. In JSON,\npositions can be objects (`{\"lat\": ..., \"lon\": ...}` or `{\"locode\": \"NLRTM\"}`) and `avoid`\nis an array. The body must be at most 10 kB. Unknown parameters are rejected.\n",
+              "type": "text/plain"
+            },
+            "url": {
+              "path": [
+                "v1",
+                "distance"
+              ],
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "query": [],
+              "variable": [],
+              "raw": "{{baseUrl}}/v1/distance"
+            },
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              },
+              {
+                "key": "Accept",
+                "value": "application/json"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "method": "POST",
+            "auth": null,
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"origin\": \"NLRTM\",\n  \"destination\": {\n    \"lat\": 1.264,\n    \"lon\": 103.84\n  },\n  \"speed_knots\": 14,\n  \"departure_time\": \"2027-01-15T08:00:00Z\",\n  \"avoid\": [\n    \"suez\"\n  ]\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "response": [
+            {
+              "id": "f4ea1161-c58f-4c17-b18a-e834e880d5e0",
+              "name": "The sea distance, route and (when speed and departure were sent) ETA.",
+              "originalRequest": {
+                "url": {
+                  "path": [
+                    "v1",
+                    "distance"
+                  ],
+                  "host": [
+                    "{{baseUrl}}"
+                  ],
+                  "query": [],
+                  "variable": [],
+                  "raw": "{{baseUrl}}/v1/distance"
+                },
+                "header": [
+                  {
+                    "description": {
+                      "content": "Added as a part of security scheme: bearer",
+                      "type": "text/plain"
+                    },
+                    "key": "Authorization",
+                    "value": "Bearer {{seaeta_api_key}}"
+                  },
+                  {
+                    "key": "Accept",
+                    "value": "application/json"
+                  }
+                ],
+                "method": "POST",
+                "body": {
+                  "mode": "raw",
+                  "raw": "{\n  \"origin\": \"NLRTM\",\n  \"destination\": {\n    \"lat\": 1.264,\n    \"lon\": 103.84\n  },\n  \"speed_knots\": 14,\n  \"departure_time\": \"2027-01-15T08:00:00Z\",\n  \"avoid\": [\n    \"suez\"\n  ]\n}",
+                  "options": {
+                    "raw": {
+                      "language": "json"
+                    }
+                  }
+                }
+              },
+              "status": "OK",
+              "code": 200,
+              "header": [
+                {
+                  "disabled": false,
+                  "description": {
+                    "content": "Identifies the request; same value as `request_id` in the body.",
+                    "type": "text/plain"
+                  },
+                  "key": "X-Request-Id",
+                  "value": "req_6f1c0d6e3b7a4c2f9a51d0e8b7c6a543"
+                },
+                {
+                  "disabled": false,
+                  "description": {
+                    "content": "Requests the plan allows per minute (all keys of the account together).",
+                    "type": "text/plain"
+                  },
+                  "key": "X-RateLimit-Limit",
+                  "value": "60"
+                },
+                {
+                  "disabled": false,
+                  "description": {
+                    "content": "Requests left in the current minute.",
+                    "type": "text/plain"
+                  },
+                  "key": "X-RateLimit-Remaining",
+                  "value": "59"
+                },
+                {
+                  "disabled": false,
+                  "description": {
+                    "content": "When the current minute ends, in Unix time (seconds).",
+                    "type": "text/plain"
+                  },
+                  "key": "X-RateLimit-Reset",
+                  "value": "1800000060"
+                },
+                {
+                  "disabled": false,
+                  "description": {
+                    "content": "Calls the plan includes per month.",
+                    "type": "text/plain"
+                  },
+                  "key": "X-Quota-Limit",
+                  "value": "2000"
+                },
+                {
+                  "disabled": false,
+                  "description": {
+                    "content": "Calls left this month, counting this request. 0 once the quota is used.",
+                    "type": "text/plain"
+                  },
+                  "key": "X-Quota-Remaining",
+                  "value": "1863"
+                },
+                {
+                  "disabled": false,
+                  "description": {
+                    "content": "When the monthly count starts again, in Unix time (seconds).",
+                    "type": "text/plain"
+                  },
+                  "key": "X-Quota-Reset",
+                  "value": "1801440000"
+                },
+                {
+                  "disabled": false,
+                  "description": {
+                    "content": "Calls beyond the quota so far this month (only on plans that continue past the quota).",
+                    "type": "text/plain"
+                  },
+                  "key": "X-Quota-Overage",
+                  "value": "0"
+                },
+                {
+                  "key": "Content-Type",
+                  "value": "application/json"
+                }
+              ],
+              "body": "{\n  \"object\": \"distance\",\n  \"request_id\": \"req_6f1c0d6e3b7a4c2f9a51d0e8b7c6a543\",\n  \"livemode\": true,\n  \"origin\": {\n    \"locode\": \"NLRTM\",\n    \"name\": \"Rotterdam\",\n    \"country\": \"NL\",\n    \"lat\": 51.885,\n    \"lon\": 4.2867,\n    \"sea_access_nm\": null\n  },\n  \"destination\": {\n    \"locode\": \"SGSIN\",\n    \"name\": \"Singapore\",\n    \"country\": \"SG\",\n    \"lat\": 1.2656,\n    \"lon\": 103.835,\n    \"sea_access_nm\": null\n  },\n  \"distance_nm\": 8356,\n  \"speed_knots\": 14,\n  \"duration_hours\": 596.86,\n  \"departure_time\": \"2027-01-15T08:00:00.000Z\",\n  \"eta\": \"2027-02-09T04:51:25.714Z\",\n  \"avoid\": [],\n  \"passages\": [\n    \"dover\",\n    \"gibraltar\",\n    \"suez\",\n    \"babelmandeb\",\n    \"malacca\"\n  ],\n  \"route\": {\n    \"type\": \"Feature\",\n    \"properties\": {},\n    \"geometry\": {\n      \"type\": \"LineString\",\n      \"coordinates\": [\n        [\n          4.2867,\n          51.885\n        ],\n        [\n          4.1676,\n          51.7959\n        ],\n        [\n          4.1144,\n          51.8118\n        ]\n      ]\n    }\n  },\n  \"attribution\": \"Sea lanes: Eurostat SeaRoute MARNET. Coastline: © OpenStreetMap contributors, Natural Earth. Port positions: UN/LOCODE (UNECE), Wikidata.\",\n  \"disclaimer\": \"Approximate sea route for estimation and planning only. Not for navigation.\"\n}",
+              "cookie": [],
+              "_postman_previewlanguage": "json"
+            },
+            {
+              "id": "2f955858-f539-4a94-9a06-5ca63e58051a",
+              "name": "Invalid request. Codes: `missing_parameter`, `invalid_parameter` (wrong value/format, unknown\nparameter, same origin and destination), `unknown_locode`, `invalid_json` (POST).\n",
+              "originalRequest": {
+                "url": {
+                  "path": [
+                    "v1",
+                    "distance"
+                  ],
+                  "host": [
+                    "{{baseUrl}}"
+                  ],
+                  "query": [],
+                  "variable": [],
+                  "raw": "{{baseUrl}}/v1/distance"
+                },
+                "header": [
+                  {
+                    "description": {
+                      "content": "Added as a part of security scheme: bearer",
+                      "type": "text/plain"
+                    },
+                    "key": "Authorization",
+                    "value": "Bearer {{seaeta_api_key}}"
+                  },
+                  {
+                    "key": "Accept",
+                    "value": "application/json"
+                  }
+                ],
+                "method": "POST",
+                "body": {
+                  "mode": "raw",
+                  "raw": "{\n  \"origin\": \"NLRTM\",\n  \"destination\": {\n    \"lat\": 1.264,\n    \"lon\": 103.84\n  },\n  \"speed_knots\": 14,\n  \"departure_time\": \"2027-01-15T08:00:00Z\",\n  \"avoid\": [\n    \"suez\"\n  ]\n}",
+                  "options": {
+                    "raw": {
+                      "language": "json"
+                    }
+                  }
+                }
+              },
+              "status": "Bad Request",
+              "code": 400,
+              "header": [
+                {
+                  "key": "Content-Type",
+                  "value": "application/json"
+                }
+              ],
+              "body": "{\n  \"error\": {\n    \"code\": \"unknown_locode\",\n    \"message\": \"origin: NLXXX is not a seaport UN/LOCODE known to SeaETA. Send the port's latitude and longitude instead.\",\n    \"param\": \"origin\",\n    \"request_id\": \"req_6f1c0d6e3b7a4c2f9a51d0e8b7c6a543\"\n  }\n}",
+              "cookie": [],
+              "_postman_previewlanguage": "json"
+            },
+            {
+              "id": "824dde1b-36a5-4e29-9f5e-f54d8e41f166",
+              "name": "Missing, invalid or revoked API key. Codes: `missing_api_key`, `invalid_api_key`, `revoked_api_key`.",
+              "originalRequest": {
+                "url": {
+                  "path": [
+                    "v1",
+                    "distance"
+                  ],
+                  "host": [
+                    "{{baseUrl}}"
+                  ],
+                  "query": [],
+                  "variable": [],
+                  "raw": "{{baseUrl}}/v1/distance"
+                },
+                "header": [
+                  {
+                    "description": {
+                      "content": "Added as a part of security scheme: bearer",
+                      "type": "text/plain"
+                    },
+                    "key": "Authorization",
+                    "value": "Bearer {{seaeta_api_key}}"
+                  },
+                  {
+                    "key": "Accept",
+                    "value": "application/json"
+                  }
+                ],
+                "method": "POST",
+                "body": {
+                  "mode": "raw",
+                  "raw": "{\n  \"origin\": \"NLRTM\",\n  \"destination\": {\n    \"lat\": 1.264,\n    \"lon\": 103.84\n  },\n  \"speed_knots\": 14,\n  \"departure_time\": \"2027-01-15T08:00:00Z\",\n  \"avoid\": [\n    \"suez\"\n  ]\n}",
+                  "options": {
+                    "raw": {
+                      "language": "json"
+                    }
+                  }
+                }
+              },
+              "status": "Unauthorized",
+              "code": 401,
+              "header": [
+                {
+                  "disabled": false,
+                  "description": {
+                    "content": "Bearer realm=\"SeaETA API\"",
+                    "type": "text/plain"
+                  },
+                  "key": "WWW-Authenticate",
+                  "value": "Bearer realm=\"SeaETA API\""
+                },
+                {
+                  "key": "Content-Type",
+                  "value": "application/json"
+                }
+              ],
+              "body": "{\n  \"error\": {\n    \"code\": \"missing_api_key\",\n    \"message\": \"No API key provided. Send your secret key as 'Authorization: Bearer seaeta_live_...'. Keys are created at https://www.seaeta.com/developers.\",\n    \"request_id\": \"req_07d9f1483091454abe541d82d0a3b07d\"\n  }\n}",
+              "cookie": [],
+              "_postman_previewlanguage": "json"
+            },
+            {
+              "id": "d6ecec00-201b-4472-8948-546ffb2eb3f7",
+              "name": "No active API subscription (`subscription_required`), or monthly quota used on a plan that stops at the quota (`quota_exceeded`). Retrying does not help.",
+              "originalRequest": {
+                "url": {
+                  "path": [
+                    "v1",
+                    "distance"
+                  ],
+                  "host": [
+                    "{{baseUrl}}"
+                  ],
+                  "query": [],
+                  "variable": [],
+                  "raw": "{{baseUrl}}/v1/distance"
+                },
+                "header": [
+                  {
+                    "description": {
+                      "content": "Added as a part of security scheme: bearer",
+                      "type": "text/plain"
+                    },
+                    "key": "Authorization",
+                    "value": "Bearer {{seaeta_api_key}}"
+                  },
+                  {
+                    "key": "Accept",
+                    "value": "application/json"
+                  }
+                ],
+                "method": "POST",
+                "body": {
+                  "mode": "raw",
+                  "raw": "{\n  \"origin\": \"NLRTM\",\n  \"destination\": {\n    \"lat\": 1.264,\n    \"lon\": 103.84\n  },\n  \"speed_knots\": 14,\n  \"departure_time\": \"2027-01-15T08:00:00Z\",\n  \"avoid\": [\n    \"suez\"\n  ]\n}",
+                  "options": {
+                    "raw": {
+                      "language": "json"
+                    }
+                  }
+                }
+              },
+              "status": "Payment Required",
+              "code": 402,
+              "header": [
+                {
+                  "key": "Content-Type",
+                  "value": "application/json"
+                }
+              ],
+              "body": "{\n  \"error\": {\n    \"code\": \"subscription_required\",\n    \"message\": \"An active API subscription is required. Choose Starter or Business at https://www.seaeta.com/developers.\",\n    \"request_id\": \"req_6f1c0d6e3b7a4c2f9a51d0e8b7c6a543\"\n  }\n}",
+              "cookie": [],
+              "_postman_previewlanguage": "json"
+            },
+            {
+              "id": "e7a29baa-9d6f-4c6b-84bc-cebfb933e04f",
+              "name": "Request over HTTP (`https_required`) or a browser CORS preflight (`cors_not_supported`).",
+              "originalRequest": {
+                "url": {
+                  "path": [
+                    "v1",
+                    "distance"
+                  ],
+                  "host": [
+                    "{{baseUrl}}"
+                  ],
+                  "query": [],
+                  "variable": [],
+                  "raw": "{{baseUrl}}/v1/distance"
+                },
+                "header": [
+                  {
+                    "description": {
+                      "content": "Added as a part of security scheme: bearer",
+                      "type": "text/plain"
+                    },
+                    "key": "Authorization",
+                    "value": "Bearer {{seaeta_api_key}}"
+                  },
+                  {
+                    "key": "Accept",
+                    "value": "application/json"
+                  }
+                ],
+                "method": "POST",
+                "body": {
+                  "mode": "raw",
+                  "raw": "{\n  \"origin\": \"NLRTM\",\n  \"destination\": {\n    \"lat\": 1.264,\n    \"lon\": 103.84\n  },\n  \"speed_knots\": 14,\n  \"departure_time\": \"2027-01-15T08:00:00Z\",\n  \"avoid\": [\n    \"suez\"\n  ]\n}",
+                  "options": {
+                    "raw": {
+                      "language": "json"
+                    }
+                  }
+                }
+              },
+              "status": "Forbidden",
+              "code": 403,
+              "header": [
+                {
+                  "key": "Content-Type",
+                  "value": "application/json"
+                }
+              ],
+              "body": "{\n  \"error\": {\n    \"code\": \"https_required\",\n    \"message\": \"The SeaETA API is served over HTTPS only. If this request carried a key, revoke it and create a new one.\",\n    \"request_id\": \"req_6f1c0d6e3b7a4c2f9a51d0e8b7c6a543\"\n  }\n}",
+              "cookie": [],
+              "_postman_previewlanguage": "json"
+            },
+            {
+              "id": "722f045c-e0b8-425c-9abc-413e8945cbaa",
+              "name": "POST body over 10 kB (`payload_too_large`).",
+              "originalRequest": {
+                "url": {
+                  "path": [
+                    "v1",
+                    "distance"
+                  ],
+                  "host": [
+                    "{{baseUrl}}"
+                  ],
+                  "query": [],
+                  "variable": [],
+                  "raw": "{{baseUrl}}/v1/distance"
+                },
+                "header": [
+                  {
+                    "description": {
+                      "content": "Added as a part of security scheme: bearer",
+                      "type": "text/plain"
+                    },
+                    "key": "Authorization",
+                    "value": "Bearer {{seaeta_api_key}}"
+                  },
+                  {
+                    "key": "Accept",
+                    "value": "application/json"
+                  }
+                ],
+                "method": "POST",
+                "body": {
+                  "mode": "raw",
+                  "raw": "{\n  \"origin\": \"NLRTM\",\n  \"destination\": {\n    \"lat\": 1.264,\n    \"lon\": 103.84\n  },\n  \"speed_knots\": 14,\n  \"departure_time\": \"2027-01-15T08:00:00Z\",\n  \"avoid\": [\n    \"suez\"\n  ]\n}",
+                  "options": {
+                    "raw": {
+                      "language": "json"
+                    }
+                  }
+                }
+              },
+              "status": "Request Entity Too Large",
+              "code": 413,
+              "header": [
+                {
+                  "key": "Content-Type",
+                  "value": "application/json"
+                }
+              ],
+              "body": "{\n  \"error\": {\n    \"code\": \"payload_too_large\",\n    \"message\": \"The request body must be at most 10000 bytes.\",\n    \"request_id\": \"req_6f1c0d6e3b7a4c2f9a51d0e8b7c6a543\"\n  }\n}",
+              "cookie": [],
+              "_postman_previewlanguage": "json"
+            },
+            {
+              "id": "fac1ce2a-db91-4d29-ab74-50551f7e71b9",
+              "name": "No sea route connects the two places, e.g. one is far inland or an avoided canal is the only way (`route_not_found`).",
+              "originalRequest": {
+                "url": {
+                  "path": [
+                    "v1",
+                    "distance"
+                  ],
+                  "host": [
+                    "{{baseUrl}}"
+                  ],
+                  "query": [],
+                  "variable": [],
+                  "raw": "{{baseUrl}}/v1/distance"
+                },
+                "header": [
+                  {
+                    "description": {
+                      "content": "Added as a part of security scheme: bearer",
+                      "type": "text/plain"
+                    },
+                    "key": "Authorization",
+                    "value": "Bearer {{seaeta_api_key}}"
+                  },
+                  {
+                    "key": "Accept",
+                    "value": "application/json"
+                  }
+                ],
+                "method": "POST",
+                "body": {
+                  "mode": "raw",
+                  "raw": "{\n  \"origin\": \"NLRTM\",\n  \"destination\": {\n    \"lat\": 1.264,\n    \"lon\": 103.84\n  },\n  \"speed_knots\": 14,\n  \"departure_time\": \"2027-01-15T08:00:00Z\",\n  \"avoid\": [\n    \"suez\"\n  ]\n}",
+                  "options": {
+                    "raw": {
+                      "language": "json"
+                    }
+                  }
+                }
+              },
+              "status": "Unprocessable Entity (WebDAV) (RFC 4918)",
+              "code": 422,
+              "header": [
+                {
+                  "key": "Content-Type",
+                  "value": "application/json"
+                }
+              ],
+              "body": "{\n  \"error\": {\n    \"code\": \"route_not_found\",\n    \"message\": \"No sea route between these places avoids the Suez Canal.\",\n    \"param\": \"avoid\",\n    \"request_id\": \"req_6f1c0d6e3b7a4c2f9a51d0e8b7c6a543\"\n  }\n}",
+              "cookie": [],
+              "_postman_previewlanguage": "json"
+            },
+            {
+              "id": "f41d13b9-22d3-4d3a-954c-988fb9d64b81",
+              "name": "Too many requests in a minute (`rate_limited`). Wait `Retry-After` seconds. Not counted as a call.",
+              "originalRequest": {
+                "url": {
+                  "path": [
+                    "v1",
+                    "distance"
+                  ],
+                  "host": [
+                    "{{baseUrl}}"
+                  ],
+                  "query": [],
+                  "variable": [],
+                  "raw": "{{baseUrl}}/v1/distance"
+                },
+                "header": [
+                  {
+                    "description": {
+                      "content": "Added as a part of security scheme: bearer",
+                      "type": "text/plain"
+                    },
+                    "key": "Authorization",
+                    "value": "Bearer {{seaeta_api_key}}"
+                  },
+                  {
+                    "key": "Accept",
+                    "value": "application/json"
+                  }
+                ],
+                "method": "POST",
+                "body": {
+                  "mode": "raw",
+                  "raw": "{\n  \"origin\": \"NLRTM\",\n  \"destination\": {\n    \"lat\": 1.264,\n    \"lon\": 103.84\n  },\n  \"speed_knots\": 14,\n  \"departure_time\": \"2027-01-15T08:00:00Z\",\n  \"avoid\": [\n    \"suez\"\n  ]\n}",
+                  "options": {
+                    "raw": {
+                      "language": "json"
+                    }
+                  }
+                }
+              },
+              "status": "Too Many Requests",
+              "code": 429,
+              "header": [
+                {
+                  "disabled": false,
+                  "description": {
+                    "content": "Seconds to wait before trying again.",
+                    "type": "text/plain"
+                  },
+                  "key": "Retry-After",
+                  "value": "23"
+                },
+                {
+                  "disabled": false,
+                  "description": {
+                    "content": "Requests the plan allows per minute (all keys of the account together).",
+                    "type": "text/plain"
+                  },
+                  "key": "X-RateLimit-Limit",
+                  "value": "60"
+                },
+                {
+                  "disabled": false,
+                  "description": {
+                    "content": "Requests left in the current minute.",
+                    "type": "text/plain"
+                  },
+                  "key": "X-RateLimit-Remaining",
+                  "value": "59"
+                },
+                {
+                  "disabled": false,
+                  "description": {
+                    "content": "When the current minute ends, in Unix time (seconds).",
+                    "type": "text/plain"
+                  },
+                  "key": "X-RateLimit-Reset",
+                  "value": "1800000060"
+                },
+                {
+                  "key": "Content-Type",
+                  "value": "application/json"
+                }
+              ],
+              "body": "{\n  \"error\": {\n    \"code\": \"rate_limited\",\n    \"message\": \"Too many requests. Try again later.\",\n    \"request_id\": \"req_6f1c0d6e3b7a4c2f9a51d0e8b7c6a543\"\n  }\n}",
+              "cookie": [],
+              "_postman_previewlanguage": "json"
+            },
+            {
+              "id": "908f30df-9c7c-4a0b-920c-eab140326d10",
+              "name": "Something failed on SeaETA's side (`internal_error`). Not counted; retry once after a short delay.",
+              "originalRequest": {
+                "url": {
+                  "path": [
+                    "v1",
+                    "distance"
+                  ],
+                  "host": [
+                    "{{baseUrl}}"
+                  ],
+                  "query": [],
+                  "variable": [],
+                  "raw": "{{baseUrl}}/v1/distance"
+                },
+                "header": [
+                  {
+                    "description": {
+                      "content": "Added as a part of security scheme: bearer",
+                      "type": "text/plain"
+                    },
+                    "key": "Authorization",
+                    "value": "Bearer {{seaeta_api_key}}"
+                  },
+                  {
+                    "key": "Accept",
+                    "value": "application/json"
+                  }
+                ],
+                "method": "POST",
+                "body": {
+                  "mode": "raw",
+                  "raw": "{\n  \"origin\": \"NLRTM\",\n  \"destination\": {\n    \"lat\": 1.264,\n    \"lon\": 103.84\n  },\n  \"speed_knots\": 14,\n  \"departure_time\": \"2027-01-15T08:00:00Z\",\n  \"avoid\": [\n    \"suez\"\n  ]\n}",
+                  "options": {
+                    "raw": {
+                      "language": "json"
+                    }
+                  }
+                }
+              },
+              "status": "Internal Server Error",
+              "code": 500,
+              "header": [
+                {
+                  "key": "Content-Type",
+                  "value": "application/json"
+                }
+              ],
+              "body": "{\n  \"error\": {\n    \"code\": \"internal_error\",\n    \"message\": \"Something went wrong on our side. Quote the request_id if you contact support.\",\n    \"request_id\": \"req_6f1c0d6e3b7a4c2f9a51d0e8b7c6a543\"\n  }\n}",
+              "cookie": [],
+              "_postman_previewlanguage": "json"
+            },
+            {
+              "id": "0de80bee-8b84-484b-96d8-1748a2cec887",
+              "name": "Temporarily unavailable (`service_unavailable`). Not counted. Wait `Retry-After` and retry.",
+              "originalRequest": {
+                "url": {
+                  "path": [
+                    "v1",
+                    "distance"
+                  ],
+                  "host": [
+                    "{{baseUrl}}"
+                  ],
+                  "query": [],
+                  "variable": [],
+                  "raw": "{{baseUrl}}/v1/distance"
+                },
+                "header": [
+                  {
+                    "description": {
+                      "content": "Added as a part of security scheme: bearer",
+                      "type": "text/plain"
+                    },
+                    "key": "Authorization",
+                    "value": "Bearer {{seaeta_api_key}}"
+                  },
+                  {
+                    "key": "Accept",
+                    "value": "application/json"
+                  }
+                ],
+                "method": "POST",
+                "body": {
+                  "mode": "raw",
+                  "raw": "{\n  \"origin\": \"NLRTM\",\n  \"destination\": {\n    \"lat\": 1.264,\n    \"lon\": 103.84\n  },\n  \"speed_knots\": 14,\n  \"departure_time\": \"2027-01-15T08:00:00Z\",\n  \"avoid\": [\n    \"suez\"\n  ]\n}",
+                  "options": {
+                    "raw": {
+                      "language": "json"
+                    }
+                  }
+                }
+              },
+              "status": "Service Unavailable",
+              "code": 503,
+              "header": [
+                {
+                  "disabled": false,
+                  "description": {
+                    "content": "Seconds to wait before trying again.",
+                    "type": "text/plain"
+                  },
+                  "key": "Retry-After",
+                  "value": "23"
+                },
+                {
+                  "key": "Content-Type",
+                  "value": "application/json"
+                }
+              ],
+              "body": "{\n  \"error\": {\n    \"code\": \"service_unavailable\",\n    \"message\": \"The API is temporarily unavailable. Try again later.\",\n    \"request_id\": \"req_6f1c0d6e3b7a4c2f9a51d0e8b7c6a543\"\n  }\n}",
+              "cookie": [],
+              "_postman_previewlanguage": "json"
+            }
+          ],
+          "event": [],
+          "protocolProfileBehavior": {
+            "disableBodyPruning": true
+          }
+        }
+      ],
+      "event": []
+    },
+    {
+      "id": "65e51e23-761d-4dd1-aa39-a9ef5315e968",
+      "name": "Health",
+      "description": {
+        "content": "Liveness check.",
+        "type": "text/plain"
+      },
+      "item": [
+        {
+          "id": "ec341030-99d5-4dcc-963c-59e8e26a35d4",
+          "name": "Health check",
+          "request": {
+            "name": "Health check",
+            "description": {
+              "content": "Returns `{\"status\":\"ok\"}` when the API is reachable. Needs no key.",
+              "type": "text/plain"
+            },
+            "url": {
+              "path": [
+                "v1",
+                "health"
+              ],
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "query": [],
+              "variable": [],
+              "raw": "{{baseUrl}}/v1/health"
+            },
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json"
+              }
+            ],
+            "method": "GET",
+            "auth": {
+              "type": "noauth"
+            }
+          },
+          "response": [
+            {
+              "id": "6fc35f9d-1512-4d06-ac01-61c8b2cd1807",
+              "name": "The API is reachable.",
+              "originalRequest": {
+                "url": {
+                  "path": [
+                    "v1",
+                    "health"
+                  ],
+                  "host": [
+                    "{{baseUrl}}"
+                  ],
+                  "query": [],
+                  "variable": [],
+                  "raw": "{{baseUrl}}/v1/health"
+                },
+                "header": [
+                  {
+                    "description": {
+                      "content": "Added as a part of security scheme: bearer",
+                      "type": "text/plain"
+                    },
+                    "key": "Authorization",
+                    "value": "Bearer {{seaeta_api_key}}"
+                  },
+                  {
+                    "key": "Accept",
+                    "value": "application/json"
+                  }
+                ],
+                "method": "GET",
+                "body": {}
+              },
+              "status": "OK",
+              "code": 200,
+              "header": [
+                {
+                  "disabled": false,
+                  "description": {
+                    "content": "Identifies the request; same value as `request_id` in the body.",
+                    "type": "text/plain"
+                  },
+                  "key": "X-Request-Id",
+                  "value": "req_6f1c0d6e3b7a4c2f9a51d0e8b7c6a543"
+                },
+                {
+                  "key": "Content-Type",
+                  "value": "application/json"
+                }
+              ],
+              "body": "{\n  \"status\": \"ok\"\n}",
+              "cookie": [],
+              "_postman_previewlanguage": "json"
+            },
+            {
+              "id": "b5d089cd-0fae-4bf0-979b-a83a56c878e7",
+              "name": "The public API is not enabled on this host (`not_found`).",
+              "originalRequest": {
+                "url": {
+                  "path": [
+                    "v1",
+                    "health"
+                  ],
+                  "host": [
+                    "{{baseUrl}}"
+                  ],
+                  "query": [],
+                  "variable": [],
+                  "raw": "{{baseUrl}}/v1/health"
+                },
+                "header": [
+                  {
+                    "description": {
+                      "content": "Added as a part of security scheme: bearer",
+                      "type": "text/plain"
+                    },
+                    "key": "Authorization",
+                    "value": "Bearer {{seaeta_api_key}}"
+                  },
+                  {
+                    "key": "Accept",
+                    "value": "application/json"
+                  }
+                ],
+                "method": "GET",
+                "body": {}
+              },
+              "status": "Not Found",
+              "code": 404,
+              "header": [
+                {
+                  "key": "Content-Type",
+                  "value": "application/json"
+                }
+              ],
+              "body": "{\n  \"error\": {\n    \"code\": \"not_found\",\n    \"message\": \"Not found.\",\n    \"request_id\": \"req_6f1c0d6e3b7a4c2f9a51d0e8b7c6a543\"\n  }\n}",
+              "cookie": [],
+              "_postman_previewlanguage": "json"
+            }
+          ],
+          "event": [],
+          "protocolProfileBehavior": {
+            "disableBodyPruning": true
+          }
+        }
+      ],
+      "event": []
+    }
+  ],
+  "event": [],
+  "variable": [
+    {
+      "key": "baseUrl",
+      "value": "https://api.seaeta.com",
+      "type": "string",
+      "description": "SeaETA API base URL"
+    },
+    {
+      "key": "seaeta_api_key",
+      "value": "",
+      "type": "string",
+      "description": "Your secret SeaETA API key (seaeta_live_... or seaeta_test_...), created at https://www.seaeta.com/developers"
+    }
+  ],
+  "auth": {
+    "type": "apikey",
+    "apikey": [
+      {
+        "key": "key",
+        "value": "Authorization",
+        "type": "string"
+      },
+      {
+        "key": "value",
+        "value": "Bearer {{seaeta_api_key}}",
+        "type": "string"
+      },
+      {
+        "key": "in",
+        "value": "header",
+        "type": "string"
+      }
+    ]
+  },
+  "info": {
+    "_postman_id": "15941010-a42b-40f0-b69b-6358eaf94ff0",
+    "name": "SeaETA Sea Distance & ETA API",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json",
+    "description": {
+      "content": "# SeaETA Sea Distance & ETA API\n\nGet the **sea distance in nautical miles**, the **sea route as GeoJSON** and an **estimated time of arrival (ETA)** between two seaports or positions. SeaETA routes over real shipping lanes (Eurostat SeaRoute MARNET), so the distance reflects how ships actually sail, not a straight line.\n\nUse it for port-to-port distance lookups, voyage planning, transit-time and ETA estimates, canal avoidance (Suez / Panama) and drawing routes on a map.\n\n## Quick start\n\n1. Subscribe to **Starter** or **Business** and create an API key at [seaeta.com/developers](https://www.seaeta.com/developers).\n2. In Postman, open this collection's **Variables** tab and paste the key into `seaeta_api_key` (keep it in the *Current value* column so it is not shared).\n3. Send **Sea distance and ETA (query parameters)** with `origin=NLRTM` and `destination=SGSIN` (Rotterdam to Singapore).\n\nThe key is sent as `Authorization: Bearer <key>`. Keys starting with `seaeta_test_` are for development and `seaeta_live_` for production; both return the same results. Call the API from your server only: keys are secret and the API sends no CORS headers.\n\n## Endpoints\n\n| Method | Path | Purpose |\n| --- | --- | --- |\n| GET | `/v1/distance` | Distance, route, duration and ETA (query parameters) |\n| POST | `/v1/distance` | Same, with a JSON body (positions can be objects, `avoid` an array) |\n| GET | `/v1/health` | Liveness check, no key needed |\n\nBase URL: `https://api.seaeta.com`.\n\nEach saved example shows a response, including 400, 401, 402, 422 and 429 errors.\n\n## Pricing (USD, excl. VAT)\n\nA paid subscription is required; there is no free API tier.\n\n| Plan | Price | Calls a month | Beyond the quota | Requests a minute |\n| --- | --- | --- | --- | --- |\n| Starter | $49/month or $490/year | 2,000 | $0.03 per call | 60 |\n| Business | $199/month or $1,990/year | 10,000 | $0.02 per call | 120 |\n| Enterprise | From $799/month | Agreed | Agreed | 300 or as agreed |\n\nOne successful `/v1/distance` request is one call; errors are not counted. The monthly quota resets at 00:00 UTC on the 1st.\n\n## Links\n\n- Documentation: https://www.seaeta.com/developers/docs\n- API keys and plans: https://www.seaeta.com/developers\n- Website: https://www.seaeta.com\n- Contact: post@seaeta.com\n\n*Approximate sea route for estimation and planning only. Not for navigation.*\n",
+      "type": "text/markdown"
+    }
+  }
+}

@@ -1,0 +1,12 @@
+{
+  "name": "seaeta-api-examples",
+  "private": true,
+  "type": "module",
+  "description": "Examples for the SeaETA Sea Distance & ETA API",
+  "license": "MIT",
+  "devDependencies": {
+    "@types/node": "^22",
+    "tsx": "^4",
+    "typescript": "^5"
+  }
+}

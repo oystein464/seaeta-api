@@ -1,0 +1,647 @@
+openapi: 3.1.0
+info:
+  title: SeaETA Sea Distance & ETA API
+  version: 1.0.0
+  summary: Sea distance, port-to-port routing and voyage ETA over real sea lanes.
+  description: |
+    The **SeaETA API** returns the **sea distance in nautical miles**, the **sea route** as GeoJSON
+    and an **estimated time of arrival (ETA)** between two seaports or positions. It uses the same
+    maritime routing as the calculator on [seaeta.com](https://www.seaeta.com), which follows real
+    shipping lanes (Eurostat SeaRoute MARNET) rather than a straight line or great circle.
+
+    Typical uses:
+
+    - **Sea distance calculator** and **port-to-port distance** lookups in logistics, chartering and freight tools
+    - **Voyage planning**: sailing time at a given speed, and the canals and straits a route passes (Suez, Panama, Gibraltar, Malacca, ...)
+    - **ETA estimation** for a departure time and average speed
+    - **Alternative routes**: avoid the Suez Canal, the Panama Canal, or both
+    - Drawing the route on a map from the GeoJSON `route`
+
+    ## Base URL
+
+    `https://api.seaeta.com` · version `v1` is part of the path · JSON over HTTPS only.
+
+    ## Authentication
+
+    Send your secret API key as a Bearer token with every `/v1/distance` request:
+
+    ```
+    Authorization: Bearer seaeta_live_...
+    ```
+
+    Keys starting with `seaeta_test_` are for development and keys starting with `seaeta_live_` for
+    production. Both return the same results; the `livemode` field in each response says which kind
+    of key made the call. Keys are created at [seaeta.com/developers](https://www.seaeta.com/developers).
+    Call the API from your server only: keys are secret and the API sends no CORS headers.
+
+    `GET /v1/health` needs no key.
+
+    ## Plans and pricing (USD, excl. VAT)
+
+    The API requires an active paid subscription. There is no free API tier.
+
+    | Plan | Price | Calls a month | Beyond the quota | Requests a minute |
+    | --- | --- | --- | --- | --- |
+    | Starter | $49/month or $490/year | 2,000 | $0.03 per call ($30 per 1,000) | 60 |
+    | Business | $199/month or $1,990/year | 10,000 | $0.02 per call ($20 per 1,000) | 120 |
+    | Enterprise | From $799/month | Agreed | Agreed | 300, or as agreed |
+
+    One successful `/v1/distance` request (one origin-destination leg) is one call. Errors are not
+    counted. The quota belongs to the account, is shared by all its keys, and resets at 00:00 UTC
+    on the first day of each calendar month. Subscribe or contact [Enterprise](mailto:post@seaeta.com)
+    at [seaeta.com/developers](https://www.seaeta.com/developers).
+
+    ## Errors
+
+    Errors have a JSON body with a stable `code`. Every response carries `X-Request-Id`;
+    authenticated responses also carry `X-RateLimit-*`, and successful responses carry
+    `X-Quota-*` headers.
+
+    Approximate sea route for estimation and planning only. Not for navigation.
+  contact:
+    name: SeaETA
+    email: post@seaeta.com
+    url: https://www.seaeta.com/developers
+  license:
+    name: SeaETA API Terms
+    url: https://www.seaeta.com/developers/docs
+  x-logo:
+    url: https://www.seaeta.com/brand/seaeta-mark.png
+    altText: SeaETA logo
+  x-tags:
+    - sea distance
+    - maritime
+    - logistics
+    - shipping
+    - routing
+externalDocs:
+  description: SeaETA API documentation
+  url: https://www.seaeta.com/developers/docs
+servers:
+  - url: https://api.seaeta.com
+    description: Production
+tags:
+  - name: Distance
+    description: Sea distance, route and ETA between two ports or positions.
+  - name: Health
+    description: Liveness check.
+security:
+  - bearerAuth: []
+paths:
+  /v1/distance:
+    get:
+      tags: [Distance]
+      operationId: getDistance
+      summary: Sea distance and ETA (query parameters)
+      description: |
+        Calculates one leg from `origin` to `destination` and counts as one call against the
+        monthly quota. Unknown query parameters are rejected with `400 invalid_parameter`.
+      parameters:
+        - $ref: '#/components/parameters/OriginQuery'
+        - $ref: '#/components/parameters/DestinationQuery'
+        - $ref: '#/components/parameters/SpeedQuery'
+        - $ref: '#/components/parameters/DepartureQuery'
+        - $ref: '#/components/parameters/AvoidQuery'
+      responses:
+        '200': { $ref: '#/components/responses/DistanceOk' }
+        '400': { $ref: '#/components/responses/BadRequest' }
+        '401': { $ref: '#/components/responses/Unauthorized' }
+        '402': { $ref: '#/components/responses/PaymentRequired' }
+        '403': { $ref: '#/components/responses/Forbidden' }
+        '413': { $ref: '#/components/responses/PayloadTooLarge' }
+        '422': { $ref: '#/components/responses/RouteNotFound' }
+        '429': { $ref: '#/components/responses/RateLimited' }
+        '500': { $ref: '#/components/responses/InternalError' }
+        '503': { $ref: '#/components/responses/ServiceUnavailable' }
+    post:
+      tags: [Distance]
+      operationId: postDistance
+      summary: Sea distance and ETA (JSON body)
+      description: |
+        Same calculation as `GET /v1/distance`, with the parameters in a JSON body. In JSON,
+        positions can be objects (`{"lat": ..., "lon": ...}` or `{"locode": "NLRTM"}`) and `avoid`
+        is an array. The body must be at most 10 kB. Unknown parameters are rejected.
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/DistanceRequest'
+            examples:
+              rotterdamToSingaporeViaCape:
+                summary: Rotterdam to Singapore, avoiding the Suez Canal
+                value:
+                  origin: NLRTM
+                  destination:
+                    lat: 1.264
+                    lon: 103.84
+                  speed_knots: 14
+                  departure_time: '2027-01-15T08:00:00Z'
+                  avoid: [suez]
+      responses:
+        '200': { $ref: '#/components/responses/DistanceOk' }
+        '400': { $ref: '#/components/responses/BadRequest' }
+        '401': { $ref: '#/components/responses/Unauthorized' }
+        '402': { $ref: '#/components/responses/PaymentRequired' }
+        '403': { $ref: '#/components/responses/Forbidden' }
+        '413': { $ref: '#/components/responses/PayloadTooLarge' }
+        '422': { $ref: '#/components/responses/RouteNotFound' }
+        '429': { $ref: '#/components/responses/RateLimited' }
+        '500': { $ref: '#/components/responses/InternalError' }
+        '503': { $ref: '#/components/responses/ServiceUnavailable' }
+  /v1/health:
+    get:
+      tags: [Health]
+      operationId: getHealth
+      summary: Health check
+      description: Returns `{"status":"ok"}` when the API is reachable. Needs no key.
+      security: []
+      responses:
+        '200':
+          description: The API is reachable.
+          headers:
+            X-Request-Id:
+              $ref: '#/components/headers/XRequestId'
+          content:
+            application/json:
+              schema:
+                type: object
+                required: [status]
+                properties:
+                  status:
+                    type: string
+                    const: ok
+              example:
+                status: ok
+        '404':
+          description: The public API is not enabled on this host (`not_found`).
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+components:
+  securitySchemes:
+    bearerAuth:
+      type: http
+      scheme: bearer
+      bearerFormat: seaeta_live_... / seaeta_test_...
+      description: 'Secret API key sent as `Authorization: Bearer seaeta_live_...`. Create keys at https://www.seaeta.com/developers.'
+  parameters:
+    OriginQuery:
+      name: origin
+      in: query
+      required: true
+      description: |
+        Where the leg starts. A five-character UN/LOCODE such as `NLRTM` (optional space after the
+        country code, any case), or a position as `latitude,longitude` in decimal degrees, e.g.
+        `51.95,4.14`. Ports are looked up by LOCODE only; there is no search by port name.
+      schema:
+        type: string
+      examples:
+        locode:
+          value: NLRTM
+        position:
+          value: '51.95,4.14'
+    DestinationQuery:
+      name: destination
+      in: query
+      required: true
+      description: Where the leg ends. Same formats as `origin`.
+      schema:
+        type: string
+      examples:
+        locode:
+          value: SGSIN
+        position:
+          value: '1.264,103.84'
+    SpeedQuery:
+      name: speed_knots
+      in: query
+      required: false
+      description: Average speed in knots, above 0 and at most 80. Needed for `duration_hours` and `eta`.
+      schema:
+        type: number
+        exclusiveMinimum: 0
+        maximum: 80
+      example: 14
+    DepartureQuery:
+      name: departure_time
+      in: query
+      required: false
+      description: |
+        Departure as an ISO 8601 date-time with an offset, such as `2027-01-15T08:00:00Z`, or a date,
+        which means 00:00 UTC. Requires `speed_knots`.
+      schema:
+        type: string
+      example: '2027-01-15T08:00:00Z'
+    AvoidQuery:
+      name: avoid
+      in: query
+      required: false
+      description: 'Passages the route must not use: `suez`, `panama`, or both, comma-separated.'
+      style: form
+      explode: false
+      schema:
+        type: array
+        items:
+          $ref: '#/components/schemas/AvoidablePassage'
+        uniqueItems: true
+      example: [suez]
+  headers:
+    XRequestId:
+      description: Identifies the request; same value as `request_id` in the body.
+      schema:
+        type: string
+      example: req_6f1c0d6e3b7a4c2f9a51d0e8b7c6a543
+    XRateLimitLimit:
+      description: Requests the plan allows per minute (all keys of the account together).
+      schema:
+        type: integer
+      example: 60
+    XRateLimitRemaining:
+      description: Requests left in the current minute.
+      schema:
+        type: integer
+      example: 59
+    XRateLimitReset:
+      description: When the current minute ends, in Unix time (seconds).
+      schema:
+        type: integer
+      example: 1800000060
+    XQuotaLimit:
+      description: Calls the plan includes per month.
+      schema:
+        type: integer
+      example: 2000
+    XQuotaRemaining:
+      description: Calls left this month, counting this request. 0 once the quota is used.
+      schema:
+        type: integer
+      example: 1863
+    XQuotaReset:
+      description: When the monthly count starts again, in Unix time (seconds).
+      schema:
+        type: integer
+      example: 1801440000
+    XQuotaOverage:
+      description: Calls beyond the quota so far this month (only on plans that continue past the quota).
+      schema:
+        type: integer
+      example: 0
+    RetryAfter:
+      description: Seconds to wait before trying again.
+      schema:
+        type: integer
+      example: 23
+  schemas:
+    AvoidablePassage:
+      type: string
+      enum: [suez, panama]
+    LocationInput:
+      description: |
+        A UN/LOCODE string (`NLRTM`), a `latitude,longitude` string (`51.95,4.14`), an object
+        `{"locode": "NLRTM"}`, or an object `{"lat": 51.95, "lon": 4.14}`.
+      oneOf:
+        - type: string
+        - type: object
+          required: [locode]
+          additionalProperties: false
+          properties:
+            locode:
+              type: string
+        - type: object
+          required: [lat, lon]
+          additionalProperties: false
+          properties:
+            lat:
+              type: number
+              minimum: -90
+              maximum: 90
+            lon:
+              type: number
+              minimum: -180
+              maximum: 180
+    DistanceRequest:
+      type: object
+      additionalProperties: false
+      required: [origin, destination]
+      dependentRequired:
+        departure_time: [speed_knots]
+      properties:
+        origin:
+          $ref: '#/components/schemas/LocationInput'
+        destination:
+          $ref: '#/components/schemas/LocationInput'
+        speed_knots:
+          type: [number, string]
+          description: Average speed in knots, above 0 and at most 80 (a decimal string is also accepted).
+        departure_time:
+          type: string
+          description: ISO 8601 date, or date-time with UTC offset. Requires `speed_knots`.
+        avoid:
+          description: Passages the route must not use. Array in JSON; comma-separated string also accepted.
+          oneOf:
+            - type: array
+              items:
+                $ref: '#/components/schemas/AvoidablePassage'
+            - type: string
+    DistanceEndpoint:
+      type: object
+      description: The position used for one end of the leg.
+      required: [locode, name, country, lat, lon, sea_access_nm]
+      properties:
+        locode:
+          type: [string, 'null']
+          description: UN/LOCODE. `null` when a position was sent as coordinates.
+        name:
+          type: [string, 'null']
+          description: Port name. `null` for coordinates.
+        country:
+          type: [string, 'null']
+          description: ISO 3166-1 alpha-2 country code. `null` for coordinates.
+        lat:
+          type: number
+        lon:
+          type: number
+        sea_access_nm:
+          type: [number, 'null']
+          description: |
+            For a place more than about 60 nm from the nearest sea lane (e.g. an inland river port),
+            the length of the straight line joining it to the sea. Part of `distance_nm`. Otherwise `null`.
+            A place more than 200 nm from a sea lane gets `route_not_found`.
+    Position:
+      type: array
+      description: GeoJSON position, `[longitude, latitude]` (reverse of the request order).
+      items:
+        type: number
+      minItems: 2
+      maxItems: 3
+    RouteFeature:
+      type: object
+      description: The route as a GeoJSON Feature. A route crossing the 180° meridian is a MultiLineString with one line on each side; other routes are a LineString.
+      required: [type, properties, geometry]
+      properties:
+        type:
+          type: string
+          const: Feature
+        properties:
+          type: object
+        geometry:
+          oneOf:
+            - type: object
+              required: [type, coordinates]
+              properties:
+                type:
+                  type: string
+                  const: LineString
+                coordinates:
+                  type: array
+                  items:
+                    $ref: '#/components/schemas/Position'
+            - type: object
+              required: [type, coordinates]
+              properties:
+                type:
+                  type: string
+                  const: MultiLineString
+                coordinates:
+                  type: array
+                  items:
+                    type: array
+                    items:
+                      $ref: '#/components/schemas/Position'
+    DistanceResponse:
+      type: object
+      required: [object, request_id, livemode, origin, destination, distance_nm, speed_knots, duration_hours, departure_time, eta, avoid, passages, route, attribution, disclaimer]
+      properties:
+        object:
+          type: string
+          const: distance
+        request_id:
+          type: string
+          description: Identifies this request. Quote it when contacting support.
+        livemode:
+          type: boolean
+          description: '`true` if a `seaeta_live_` key made the call, `false` for a `seaeta_test_` key.'
+        origin:
+          $ref: '#/components/schemas/DistanceEndpoint'
+        destination:
+          $ref: '#/components/schemas/DistanceEndpoint'
+        distance_nm:
+          type: number
+          description: Length of the route in nautical miles.
+        speed_knots:
+          type: [number, 'null']
+          description: The speed sent, or `null`.
+        duration_hours:
+          type: [number, 'null']
+          description: Sailing time at `speed_knots`. `null` when no speed was sent. Constant speed; excludes weather, currents, canal waiting and port time.
+        departure_time:
+          type: [string, 'null']
+          format: date-time
+          description: The departure sent, in UTC. `null` when none was sent.
+        eta:
+          type: [string, 'null']
+          format: date-time
+          description: Arrival time in UTC. `null` unless both `speed_knots` and `departure_time` were sent.
+        avoid:
+          type: array
+          items:
+            $ref: '#/components/schemas/AvoidablePassage'
+        passages:
+          type: array
+          description: Canals and straits the route uses, in sailing order, e.g. `dover`, `gibraltar`, `suez`, `babelmandeb`, `malacca`, `panama`.
+          items:
+            type: string
+        route:
+          $ref: '#/components/schemas/RouteFeature'
+        attribution:
+          type: string
+          description: Show this text wherever the route is displayed to users.
+        disclaimer:
+          type: string
+    Error:
+      type: object
+      required: [error]
+      properties:
+        error:
+          type: object
+          required: [code, message, request_id]
+          properties:
+            code:
+              type: string
+              description: Stable machine-readable error code.
+              enum: [missing_parameter, invalid_parameter, unknown_locode, invalid_json, missing_api_key, invalid_api_key, revoked_api_key, subscription_required, quota_exceeded, https_required, cors_not_supported, not_found, method_not_allowed, payload_too_large, route_not_found, rate_limited, internal_error, service_unavailable]
+            message:
+              type: string
+            param:
+              type: string
+              description: The parameter at fault, when there is one.
+            request_id:
+              type: string
+            plan:
+              type: string
+              description: Only on `quota_exceeded`.
+            quota_limit:
+              type: integer
+              description: Only on `quota_exceeded`.
+            quota_used:
+              type: integer
+              description: Only on `quota_exceeded`.
+            reset_at:
+              type: string
+              format: date-time
+              description: Only on `quota_exceeded`. When the monthly count starts again.
+  responses:
+    DistanceOk:
+      description: The sea distance, route and (when speed and departure were sent) ETA.
+      headers:
+        X-Request-Id: { $ref: '#/components/headers/XRequestId' }
+        X-RateLimit-Limit: { $ref: '#/components/headers/XRateLimitLimit' }
+        X-RateLimit-Remaining: { $ref: '#/components/headers/XRateLimitRemaining' }
+        X-RateLimit-Reset: { $ref: '#/components/headers/XRateLimitReset' }
+        X-Quota-Limit: { $ref: '#/components/headers/XQuotaLimit' }
+        X-Quota-Remaining: { $ref: '#/components/headers/XQuotaRemaining' }
+        X-Quota-Reset: { $ref: '#/components/headers/XQuotaReset' }
+        X-Quota-Overage: { $ref: '#/components/headers/XQuotaOverage' }
+      content:
+        application/json:
+          schema:
+            $ref: '#/components/schemas/DistanceResponse'
+          example:
+            object: distance
+            request_id: req_6f1c0d6e3b7a4c2f9a51d0e8b7c6a543
+            livemode: true
+            origin: { locode: NLRTM, name: Rotterdam, country: NL, lat: 51.885, lon: 4.2867, sea_access_nm: null }
+            destination: { locode: SGSIN, name: Singapore, country: SG, lat: 1.2656, lon: 103.835, sea_access_nm: null }
+            distance_nm: 8356
+            speed_knots: 14
+            duration_hours: 596.86
+            departure_time: '2027-01-15T08:00:00.000Z'
+            eta: '2027-02-09T04:51:25.714Z'
+            avoid: []
+            passages: [dover, gibraltar, suez, babelmandeb, malacca]
+            route:
+              type: Feature
+              properties: {}
+              geometry:
+                type: LineString
+                coordinates: [[4.2867, 51.885], [4.1676, 51.7959], [4.1144, 51.8118]]
+            attribution: 'Sea lanes: Eurostat SeaRoute MARNET. Coastline: © OpenStreetMap contributors, Natural Earth. Port positions: UN/LOCODE (UNECE), Wikidata.'
+            disclaimer: Approximate sea route for estimation and planning only. Not for navigation.
+    BadRequest:
+      description: |
+        Invalid request. Codes: `missing_parameter`, `invalid_parameter` (wrong value/format, unknown
+        parameter, same origin and destination), `unknown_locode`, `invalid_json` (POST).
+      content:
+        application/json:
+          schema:
+            $ref: '#/components/schemas/Error'
+          examples:
+            unknownLocode:
+              value:
+                error:
+                  code: unknown_locode
+                  message: 'origin: NLXXX is not a seaport UN/LOCODE known to SeaETA. Send the port''s latitude and longitude instead.'
+                  param: origin
+                  request_id: req_6f1c0d6e3b7a4c2f9a51d0e8b7c6a543
+            missingParameter:
+              value:
+                error:
+                  code: missing_parameter
+                  message: 'destination is required: a UN/LOCODE such as "NLRTM", or a latitude and longitude.'
+                  param: destination
+                  request_id: req_6f1c0d6e3b7a4c2f9a51d0e8b7c6a543
+    Unauthorized:
+      description: 'Missing, invalid or revoked API key. Codes: `missing_api_key`, `invalid_api_key`, `revoked_api_key`.'
+      headers:
+        WWW-Authenticate:
+          description: 'Bearer realm="SeaETA API"'
+          schema:
+            type: string
+      content:
+        application/json:
+          schema:
+            $ref: '#/components/schemas/Error'
+          example:
+            error:
+              code: missing_api_key
+              message: 'No API key provided. Send your secret key as ''Authorization: Bearer seaeta_live_...''. Keys are created at https://www.seaeta.com/developers.'
+              request_id: req_07d9f1483091454abe541d82d0a3b07d
+    PaymentRequired:
+      description: 'No active API subscription (`subscription_required`), or monthly quota used on a plan that stops at the quota (`quota_exceeded`). Retrying does not help.'
+      content:
+        application/json:
+          schema:
+            $ref: '#/components/schemas/Error'
+          examples:
+            subscriptionRequired:
+              value:
+                error:
+                  code: subscription_required
+                  message: An active API subscription is required. Choose Starter or Business at https://www.seaeta.com/developers.
+                  request_id: req_6f1c0d6e3b7a4c2f9a51d0e8b7c6a543
+            quotaExceeded:
+              value:
+                error:
+                  code: quota_exceeded
+                  message: 'You have used all 2,000 calls of your Starter plan this month. The count starts again on 2027-02-01 (UTC). To continue before then, upgrade your plan: https://www.seaeta.com/developers.'
+                  plan: starter
+                  quota_limit: 2000
+                  quota_used: 2000
+                  reset_at: '2027-02-01T00:00:00.000Z'
+                  request_id: req_6f1c0d6e3b7a4c2f9a51d0e8b7c6a543
+    Forbidden:
+      description: Request over HTTP (`https_required`) or a browser CORS preflight (`cors_not_supported`).
+      content:
+        application/json:
+          schema:
+            $ref: '#/components/schemas/Error'
+    PayloadTooLarge:
+      description: POST body over 10 kB (`payload_too_large`).
+      content:
+        application/json:
+          schema:
+            $ref: '#/components/schemas/Error'
+    RouteNotFound:
+      description: 'No sea route connects the two places, e.g. one is far inland or an avoided canal is the only way (`route_not_found`).'
+      content:
+        application/json:
+          schema:
+            $ref: '#/components/schemas/Error'
+          example:
+            error:
+              code: route_not_found
+              message: No sea route between these places avoids the Suez Canal.
+              param: avoid
+              request_id: req_6f1c0d6e3b7a4c2f9a51d0e8b7c6a543
+    RateLimited:
+      description: Too many requests in a minute (`rate_limited`). Wait `Retry-After` seconds. Not counted as a call.
+      headers:
+        Retry-After: { $ref: '#/components/headers/RetryAfter' }
+        X-RateLimit-Limit: { $ref: '#/components/headers/XRateLimitLimit' }
+        X-RateLimit-Remaining: { $ref: '#/components/headers/XRateLimitRemaining' }
+        X-RateLimit-Reset: { $ref: '#/components/headers/XRateLimitReset' }
+      content:
+        application/json:
+          schema:
+            $ref: '#/components/schemas/Error'
+          example:
+            error:
+              code: rate_limited
+              message: Too many requests. Try again later.
+              request_id: req_6f1c0d6e3b7a4c2f9a51d0e8b7c6a543
+    InternalError:
+      description: Something failed on SeaETA's side (`internal_error`). Not counted; retry once after a short delay.
+      content:
+        application/json:
+          schema:
+            $ref: '#/components/schemas/Error'
+    ServiceUnavailable:
+      description: Temporarily unavailable (`service_unavailable`). Not counted. Wait `Retry-After` and retry.
+      headers:
+        Retry-After: { $ref: '#/components/headers/RetryAfter' }
+      content:
+        application/json:
+          schema:
+            $ref: '#/components/schemas/Error'
